@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Admin Dashboard (Demo) | Crea Diagnostics</title>
+  <meta name="description" content="Interactive demonstration admin dashboard for test requests, catalogue management, and sample reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="header-mount"></div>
+  <main>
+
+        <section class="page-banner"><div class="container"><div class="crumb"><a href="index.html">Home</a> / Admin Dashboard</div><h1>Laboratory Admin Dashboard (Demo UI)</h1><p>Manage simulated bookings, toggle collection statuses, and add sample tests to the local demo catalogue.</p></div></section>
+        <section class="section"><div class="container">
+          <div class="demo-banner"><strong>Simulated Admin Environment:</strong> Changes are stored locally in your browser's localStorage for portfolio demonstration.</div>
+
+          <div class="grid-4" style="margin-bottom:34px;">
+            <div class="kpi-card"><div class="kpi-lbl">Total Test Requests</div><div class="kpi-val" id="kpi-total">0</div></div>
+            <div class="kpi-card" style="border-top-color:#D97706;"><div class="kpi-lbl">Pending Collections</div><div class="kpi-val" id="kpi-pending">0</div></div>
+            <div class="kpi-card" style="border-top-color:#16A34A;"><div class="kpi-lbl">Completed Bookings</div><div class="kpi-val" id="kpi-completed">0</div></div>
+            <div class="kpi-card" style="border-top-color:var(--cyan);"><div class="kpi-lbl">Tests in Catalogue</div><div class="kpi-val" id="kpi-tests">0</div></div>
+          </div>
+
+          <h2 style="font-size:1.4rem;margin-bottom:14px;">Booking &amp; Sample Collection Management</h2>
+          <div class="table-wrap" style="margin-bottom:38px;"><table>
+            <thead><tr><th>Ref ID</th><th>Patient</th><th>Tests Requested</th><th>Mode &amp; Slot</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="admin-bookings-tbody"></tbody>
+          </table></div>
+
+          <div class="grid-2" style="gap:30px;align-items:start;">
+            <div>
+              <h2 style="font-size:1.35rem;margin-bottom:14px;">Test Catalogue Overview</h2>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Test</th><th>Category</th><th>Sample</th><th>Demo Price</th></tr></thead>
+                <tbody id="admin-catalogue-tbody"></tbody>
+              </table></div>
+            </div>
+
+            <div class="card" style="padding:26px;border-top:4px solid var(--cyan);">
+              <h3 style="margin-bottom:12px;">Add Sample Test to Catalogue (Demo)</h3>
+              <form id="admin-add-test-form" novalidate>
+                <div class="form-group"><label>Test Name *</label><input name="name" class="form-control" required placeholder="e.g., Serum Calcium (Demo)"><span class="err-msg">Required</span></div>
+                <div class="form-grid">
+                  <div class="form-group"><label>Category *</label><select name="category" class="form-control" required><option>Haematology</option><option>Organ Panels</option><option>Hormones &amp; Endocrine</option><option>Vitamins &amp; Nutrition</option><option>Other Pathology</option></select></div>
+                  <div class="form-group"><label>Demo Price (₹) *</label><input type="number" name="price" class="form-control" required placeholder="450"><span class="err-msg">Required</span></div>
+                </div>
+                <div class="form-group"><label>Short Description *</label><textarea name="desc" rows="2" class="form-control" required placeholder="Brief non-clinical description..."></textarea><span class="err-msg">Required</span></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Add to Demo Catalogue</button>
+              </form>
+            </div>
+          </div>
+        </div></section>
+        
+  </main>
+  <div id="footer-mount"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
